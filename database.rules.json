@@ -1,0 +1,51 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "estaciones": {
+      "ESP32-DHT22-01": {
+        ".read": "auth != null && auth.uid === 'REEMPLAZA_CON_UID_COMPLETO'",
+        "ultima_lectura": {
+          ".write": "auth != null && auth.uid === 'REEMPLAZA_CON_UID_COMPLETO' && newData.exists()",
+          ".validate": "newData.hasChildren(['id_sensor','temperatura','humedad','timestamp'])",
+          "id_sensor": {
+            ".validate": "newData.isString() && newData.val() === 'ESP32-DHT22-01'"
+          },
+          "temperatura": {
+            ".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 80"
+          },
+          "humedad": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "historial": {
+          "$medicion": {
+            ".write": "auth != null && auth.uid === 'REEMPLAZA_CON_UID_COMPLETO' && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['id_sensor','temperatura','humedad','timestamp'])",
+            "id_sensor": {
+              ".validate": "newData.isString() && newData.val() === 'ESP32-DHT22-01'"
+            },
+            "temperatura": {
+              ".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 80"
+            },
+            "humedad": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
