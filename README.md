@@ -14,6 +14,3 @@ Simulación: https://wokwi.com/projects/482538117697425409
 
 ## Arquitectura y resultados
 Adquisición nominal cada 10 s, publicación Arduino Cloud cada 20 s por MQTT/TLS, y tarea FreeRTOS para PATCH HTTPS verificado a Firebase. Se registran historial y última lectura con tiempo de servidor. La autenticación inicial se realiza desde el PC debido a fallos TLS del endpoint de autenticación en Wokwi. Renovación manual del token. El historial exportado contiene 22 registros; lectura final 69 °C y 92,5 %. Se observaron desconexiones MQTT con recuperación. No se verifica recepción individual de cada muestra en Arduino Cloud.
-
-## Contribuciones
-Kevin Andres Banguero Herrera: configuración, ejecución y evidencias; asistencia de IA en desarrollo, diagnóstico y documentación.
