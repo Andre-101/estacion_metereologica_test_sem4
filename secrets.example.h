@@ -1,0 +1,4 @@
+#pragma once
+#define DEVICE_ID "PEGA_DEVICE_ID"
+#define DEVICE_KEY "PEGA_SECRET_KEY"
+#define FB_ID_TOKEN "PEGA_ID_TOKEN"
